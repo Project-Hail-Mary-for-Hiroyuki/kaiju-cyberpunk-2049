@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020305;
+  color: #c8d4dc;
+  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Hiragino Sans', 'Noto Sans JP', monospace;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle 2.35:1 Cinemascope Black Letterbox Bars */
+.letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: clamp(22px, 4.4vh, 40px);
+  background: #010203;
+  z-index: 12;
+  pointer-events: none;
+}
+
+#letterbox-top {
+  top: 0;
+  border-bottom: 1px solid rgba(122, 168, 204, 0.08);
+}
+
+#letterbox-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 190, 107, 0.08);
+}
+
+/* Ultra-Minimal Bottom-Right Controls & Audio Toggle */
+#cinema-ui {
+  position: fixed;
+  right: 18px;
+  bottom: calc(clamp(22px, 4.4vh, 40px) + 10px);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#cinema-ui.hidden {
+  opacity: 0;
+}
+
+.ui-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-mode {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(122, 178, 198, 0.78);
+  background: rgba(4, 8, 12, 0.52);
+  border: 1px solid rgba(122, 168, 204, 0.22);
+  padding: 2px 7px;
+  backdrop-filter: blur(4px);
+}
+
+.ui-mode.manual {
+  color: rgba(255, 190, 107, 0.92);
+  border-color: rgba(255, 176, 82, 0.36);
+}
+
+.btn-sound {
+  pointer-events: auto;
+  background: rgba(4, 8, 12, 0.58);
+  border: 1px solid rgba(255, 190, 107, 0.32);
+  color: rgba(235, 205, 164, 0.85);
+  font-family: inherit;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  padding: 2px 8px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.18s ease;
+}
+
+.btn-sound:hover {
+  border-color: #ffbe6b;
+  color: #fff4df;
+  background: rgba(34, 24, 14, 0.72);
+}
+
+.btn-sound.active {
+  border-color: rgba(94, 194, 176, 0.52);
+  color: #8ee4d6;
+}
+
+.ui-guide {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: rgba(196, 210, 220, 0.56);
+  background: rgba(3, 6, 10, 0.44);
+  padding: 3px 9px;
+  backdrop-filter: blur(3px);
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #020305;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: opacity 0.6s ease;
+}
+
+#loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-box {
+  border-left: 2px solid #ffbe6b;
+  padding: 14px 22px;
+  background: rgba(8, 10, 14, 0.9);
+}
+
+.loading-title {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #ffbe6b;
+  margin-bottom: 5px;
+}
+
+.loading-sub {
+  font-size: 10.5px;
+  color: #7c96a8;
+}

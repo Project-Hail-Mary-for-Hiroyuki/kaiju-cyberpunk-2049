@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEO-TOKYO 1982 // SPINNER AERIAL TOUR — GODZILLA -0.0 vs KING GHIDORAH</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Pure Cinemascope Letterbox Bars -->
+  <div id="letterbox-top" class="letterbox"></div>
+  <div id="letterbox-bottom" class="letterbox"></div>
+
+  <!-- Minimal Translucent Bottom-Right Guide & Sound Toggle (H to hide completely) -->
+  <div id="cinema-ui">
+    <div class="ui-meta">
+      <span id="ui-flight-mode" class="ui-mode">AUTO PILOT</span>
+      <button id="btn-sound" class="btn-sound" type="button">SOUND: OFF [M]</button>
+    </div>
+    <div class="ui-guide">
+      WASD: 飛行 / Space・Shift: 昇降 / Drag: 視点 / P: ホバー停止 / R: オート復帰 / C: コックピット / H: UI非表示
+    </div>
+  </div>
+
+  <div id="loading">
+    <div class="loading-box">
+      <div class="loading-title">SECTOR 09 // INITIALIZING SPINNER FLIGHT SYSTEMS</div>
+      <div class="loading-sub">Synthesizing 1982 Megalopolis, Kaiju &amp; Procedural Surround Audio...</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
